@@ -1,0 +1,23 @@
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+.env
+
+# Django
+staticfiles/
+media/
+
+# React / Node
+frontend/node_modules/
+frontend/dist/
+
+# Environment and editor files
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
