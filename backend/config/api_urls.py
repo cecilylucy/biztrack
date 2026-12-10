@@ -14,14 +14,17 @@ router.register('business', BusinessProfileViewSet, basename='business')
 router.register('categories', CategoryViewSet, basename='categories')
 router.register('products', ProductViewSet, basename='products')
 router.register('expenses', ExpenseViewSet, basename='expenses')
+
 router.register(
     'expense-categories',
     ExpenseCategoryViewSet,
     basename='expense-categories'
 )
+
 router.register('sales', SaleViewSet, basename='sales')
 
 
 urlpatterns = [
+    path('auth/', include('accounts.urls')),
     path('', include(router.urls)),
 ]

@@ -8,15 +8,14 @@ class Category(models.Model):
     owner = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
-        related_name='categories'
+        related_name='product_categories'
     )
     name = models.CharField(max_length=100)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        verbose_name_plural = 'Categories'
-        unique_together = ('owner', 'name')
         ordering = ['name']
+        unique_together = ['owner', 'name']
 
     def __str__(self):
         return self.name
@@ -50,14 +49,22 @@ class Product(models.Model):
     )
 
     quantity = models.PositiveIntegerField(default=0)
+
     low_stock_threshold = models.PositiveIntegerField(default=5)
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return self.name
+
     @property
     def is_low_stock(self):
         return self.quantity <= self.low_stock_threshold
 
-    def __str__(self):
-        return self.name
+    @property
+    def potential_profit(self):
+        return self.selling_price - self.buying_price
